@@ -1,0 +1,191 @@
+:root {
+    --forest: #1a3d2b;
+    --leaf: #b8e08a;
+    --ivory: #fdf8f0;
+    --amber: #808000;
+    --teal: #e1f5ee;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--ivory);
+    color: #1a1a1a;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    /* Pulls the letters slightly closer for a premium look */
+}
+
+h2,
+h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    background: rgba(253, 248, 240, 0.85);
+    border-bottom: 1px solid rgba(26, 61, 43, 0.1);
+}
+
+/* Advanced Reveal Animations */
+.reveal {
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1);
+}
+
+.fly-left {
+    transform: translateX(-150px);
+}
+
+.fly-right {
+    transform: translateX(150px);
+}
+
+.fly-top {
+    transform: translateY(-150px);
+}
+
+.fly-bottom {
+    transform: translateY(150px);
+}
+
+.zoom-in {
+    transform: scale(0.85);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* Glassmorphism Overlay */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.hero-gradient {
+    background: linear-gradient(rgba(26, 61, 43, 0.8), rgba(26, 61, 43, 0.4)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+}
+
+.sticky-nav.active {
+    color: #808000 !important;
+    border-bottom: 3px solid #808000;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+/* Sequence Roll Animation */
+.roll-right {
+    opacity: 0;
+    transform: translateX(300px) rotate(10deg);
+    transition: all 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.roll-right.active {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+}
+
+.delay-100 {
+    transition-delay: 0.1s;
+}
+
+.delay-200 {
+    transition-delay: 0.2s;
+}
+
+.delay-300 {
+    transition-delay: 0.3s;
+}
+
+.delay-400 {
+    transition-delay: 0.4s;
+}
+
+/* WhatsApp chat button */
+.whatsapp-wrap {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.chat-label {
+    background: white;
+    color: #333;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+}
+
+.chat-label strong {
+    color: #111;
+}
+
+.wa-btn {
+    width: 52px;
+    height: 52px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+    transition: transform 0.18s;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wa-btn:hover {
+    transform: scale(1.1);
+}
+
+.wa-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+}
+
+/* Hide label on mobile, show only the green button */
+@media (max-width: 1024px) {
+    .chat-label {
+        display: none;
+    }
+
+    .whatsapp-wrap {
+        bottom: 1.5rem;
+        right: 1rem;
+    }
+}
+
+/* Footer Input */
+.footer-input::placeholder {
+    color: rgba(253, 248, 240, 0.4);
+}
+
+.footer-input:focus {
+    outline: none;
+    border-color: #b8e08a;
+    box-shadow: 0 0 0 3px rgba(184, 224, 138, 0.3);
+}

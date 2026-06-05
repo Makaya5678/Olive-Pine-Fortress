@@ -1,0 +1,102 @@
+body {
+    background-color: #fdf8f0;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    background: rgba(253, 248, 240, 0.85);
+    border-bottom: 1px solid rgba(26, 61, 43, 0.1);
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    /* Pulls the letters slightly closer for a premium look */
+}
+
+h2,
+h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Custom Scrollbar Hiding */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Form Input Styling */
+.form-input {
+    background-color: rgba(253, 248, 240, 0.5);
+    border: 1px solid rgba(26, 61, 43, 0.15);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    background-color: #ffffff;
+    border-color: #b8e08a;
+    box-shadow: 0 0 0 3px rgba(184, 224, 138, 0.2);
+    outline: none;
+}
+
+/* Pill Button Styling */
+.pill-btn {
+    border: 1px solid rgba(26, 61, 43, 0.15);
+    background-color: transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.pill-btn:hover {
+    border-color: #1a3d2b;
+    background-color: rgba(26, 61, 43, 0.05);
+}
+
+.pill-btn.active {
+    background-color: #1a3d2b;
+    color: #fdf8f0;
+    border-color: #1a3d2b;
+}
+
+/* Entry Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animation-delay-200 {
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.animation-delay-400 {
+    animation-delay: 0.4s;
+    opacity: 0;
+}
+
+/* Success Message Animation */
+.success-msg {
+    animation: fadeInUp 0.5s ease-out forwards;
+}

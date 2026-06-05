@@ -1,0 +1,170 @@
+:root {
+    --forest: #1a3d2b;
+    --leaf: #b8e08a;
+    --ivory: #fdf8f0;
+    --amber: #808000;
+    --teal: #e1f5ee;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--ivory);
+    color: #1a1a1a;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    /* Pulls the letters slightly closer for a premium look */
+}
+
+h2,
+h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    background: rgba(253, 248, 240, 0.85);
+    border-bottom: 1px solid rgba(26, 61, 43, 0.1);
+}
+
+/* 1. THE INVISIBLE STATE */
+.reveal {
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+/* 2. THE VISIBLE STATE (Triggered by JS) */
+.reveal.active {
+    opacity: 1 !important;
+    transform: translate(0, 0) scale(1) !important;
+}
+
+/* 3. DIRECTIONAL OFFSETS */
+.fly-right {
+    transform: translateX(120px);
+}
+
+.fly-left {
+    transform: translateX(-120px);
+}
+
+.fly-bottom {
+    transform: translateY(120px);
+}
+
+.fly-top-fast {
+    transform: translateY(-120px);
+}
+
+/* 4. DELAYS */
+.delay-100 {
+    transition-delay: 0.2s;
+}
+
+.delay-200 {
+    transition-delay: 0.4s;
+}
+
+/* 5. SAFEGUARD */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal:not(.active) {
+        animation: backupFade 0s forwards;
+        animation-delay: 3s;
+    }
+}
+
+@keyframes backupFade {
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+/* Ensure the page actually scrolls enough to see the footer */
+html,
+body {
+    height: auto !important;
+    min-height: 100%;
+}
+
+/* WhatsApp chat button */
+.whatsapp-wrap {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.chat-label {
+    background: white;
+    color: #333;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+}
+
+.chat-label strong {
+    color: #111;
+}
+
+.wa-btn {
+    width: 52px;
+    height: 52px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+    transition: transform 0.18s;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wa-btn:hover {
+    transform: scale(1.1);
+}
+
+.wa-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+}
+
+/* Hide label on mobile, show only the green button */
+@media (max-width: 1024px) {
+    .chat-label {
+        display: none;
+    }
+
+    .whatsapp-wrap {
+        bottom: 1.5rem;
+        right: 1rem;
+    }
+}
+
+.footer-input::placeholder {
+    color: rgba(253, 248, 240, 0.4);
+}
+
+.footer-input:focus {
+    outline: none;
+    border-color: #b8e08a;
+    box-shadow: 0 0 0 3px rgba(184, 224, 138, 0.3);
+}

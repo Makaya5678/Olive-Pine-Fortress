@@ -1,0 +1,380 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Learners — O'Live! &amp; Pine Fortress</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest': '#1a3d2b',
+                        'leaf': '#b8e08a',
+                        'ivory': '#fdf8f0',
+                        'amber': '#808000',
+                        'teal': '#e1f5ee',
+                        'charcoal': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- YOUR CUSTOM CSS (FIXED) -->
+    <link rel="stylesheet" href="contact_us.css">
+</head>
+
+<body class="font-sans text-charcoal antialiased">
+
+
+    <nav class="sticky-nav p-5 flex justify-between items-center px-10" style="background-color: #ffffff;">
+        <div class="flex items-center gap-23">
+            <a href="index.html">
+                <img src="IMG-20260102-WA0010.jpg" alt="O'Live! Logo"
+                    style="mix-blend-mode: multiply; margin-left: 50px;" class="h-16 w-auto object-contain" />
+            </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex space-x-8 font-medium uppercase text-[11px] tracking-widest text-[#1a3d2b]">
+            <a href="index.html" class="hover:text-[#808000] transition active">Home</a>
+            <a href="about_us.html" class="hover:text-[#808000] transition active">Our Story</a>
+            <a href="services.html" class="hover:text-[#808000] transition">Services</a>
+            <a href="learner.html" class="hover:text-[#808000] transition">Learners</a>
+            <a href="intake.html" class="hover:text-[#808000] transition">Intake</a>
+            <a href="contact_us.html" class="hover:text-[#808000] transition">Contact</a>
+        </div>
+
+        <a href="clinic.html" class="hidden lg:block">
+            <button
+                class="bg-[#1a3d2b] text-white px-6 py-2 rounded-full text-xs font-bold hover:bg-[#808000] hover:text-[#1a3d2b] transition shadow-md">
+                SWITCH TO CLINIC
+            </button>
+        </a>
+
+        <!-- Hamburger Button (mobile only) -->
+        <button id="hamburger"
+            class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-8 h-8 mr-4 focus:outline-none">
+            <span class="hamburger-line block w-6 h-[2px] bg-[#1a3d2b] transition-all duration-300"></span>
+            <span class="hamburger-line block w-6 h-[2px] bg-[#1a3d2b] transition-all duration-300"></span>
+            <span class="hamburger-line block w-6 h-[2px] bg-[#1a3d2b] transition-all duration-300"></span>
+        </button>
+    </nav>
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu"
+        class="lg:hidden fixed inset-0 w-full h-full z-50 flex flex-col justify-center items-center gap-8 bg-white transition-all duration-500 opacity-0 pointer-events-none">
+
+        <!-- Close Button -->
+        <button id="closeMenu"
+            class="absolute top-6 right-8 text-[#1a3d2b] text-3xl font-light focus:outline-none">✕</button>
+
+
+        <a href="index.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Home</a>
+        <a href="about_us.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Our
+            Story</a>
+        <a href="services.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Services</a>
+        <a href="learner.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Learners</a>
+        <a href="intake.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Intake</a>
+        <a href="contact_us.html"
+            class="text-[#1a3d2b] text-2xl font-semibold uppercase tracking-widest hover:text-[#808000] transition">Contact</a>
+
+        <a href="clinic.html" class="mt-4">
+            <button
+                class="bg-[#1a3d2b] text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-[#808000] hover:text-[#1a3d2b] transition shadow-md">
+                SWITCH TO CLINIC
+            </button>
+        </a>
+    </div>
+
+    <!-- Contact Hero & Main Content -->
+    <!-- FIX: Added overflow-hidden to the main grid to prevent blowouts -->
+    <section class="min-h-screen grid grid-cols-1 lg:grid-cols-2 relative overflow-hidden">
+
+        <!-- Left Column: Form -->
+        <!-- FIX: Added min-w-0 to prevent grid blowout -->
+        <div class="relative z-10 bg-ivory flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 lg:py-12 min-w-0">
+            <div class="max-w-xl mx-auto w-full">
+
+                <div class="animate-fade-in-up">
+                    <p class="text-leaf text-sm font-semibold uppercase tracking-widest mb-4">Get In Touch</p>
+                    <h1
+                        class="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-forest tracking-tight leading-tight mb-4">
+                        Begin the Conversation
+                    </h1>
+                    <p class="text-charcoal/60 text-lg font-light leading-relaxed mb-12">
+                        Your learner's journey begins with one conversation. We are ready when you are. Fill out the
+                        form below, and our team will respond within 24 hours.
+                    </p>
+                </div>
+
+                <!-- Form Container -->
+                <div id="formContainer" class="animate-fade-in-up animation-delay-200">
+                    <form id="contactForm" class="space-y-6">
+
+                        <!-- Row 1: Names & Email -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="fullName">Full Name
+                                    <span class="text-amber">*</span></label>
+                                <input type="text" id="fullName" required
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal placeholder-charcoal/30"
+                                    placeholder="Jane Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="email">Email Address
+                                    <span class="text-amber">*</span></label>
+                                <input type="email" id="email" required
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal placeholder-charcoal/30"
+                                    placeholder="jane@example.com">
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Phone & Age -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="phone">Phone / WhatsApp
+                                    <span class="text-amber">*</span></label>
+                                <input type="tel" id="phone" required
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal placeholder-charcoal/30"
+                                    placeholder="+234 000 000 0000">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="age">Learner's Age
+                                    <span class="text-amber">*</span></label>
+                                <!-- FIX: Replaced broken inline SVG with bulletproof URL-encoded SVG -->
+                                <select id="age" required
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal appearance-none bg-no-repeat bg-right pr-10"
+                                    style="background-image: url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%231a1a1a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27M6 8l4 4 4-4%27/%3e%3c/svg%3e'); background-size: 1.2rem;">
+                                    <option value="" disabled selected>Select age range</option>
+                                    <option value="2-5">Ages 2–5 (Early Childhood)</option>
+                                    <option value="6-12">Ages 6–12 (Primary)</option>
+                                    <option value="13-18">Ages 13–18 (Secondary)</option>
+                                    <option value="19-35">Ages 19–35 (Young Adult)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Session Type -->
+                        <div>
+                            <label class="block text-sm font-semibold text-forest mb-3">Preferred Session Type</label>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button"
+                                    class="pill-btn px-5 py-2.5 rounded-full text-sm font-medium text-forest"
+                                    data-value="In-Person">In-Person</button>
+                                <button type="button"
+                                    class="pill-btn px-5 py-2.5 rounded-full text-sm font-medium text-forest"
+                                    data-value="Virtual">Virtual</button>
+                                <button type="button"
+                                    class="pill-btn px-5 py-2.5 rounded-full text-sm font-medium text-forest active"
+                                    data-value="Not sure yet">Not sure yet</button>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Hear about us & Contact Time -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="referral">How did you
+                                    hear about us?</label>
+                                <!-- FIX: Replaced broken inline SVG with bulletproof URL-encoded SVG -->
+                                <select id="referral"
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal appearance-none bg-no-repeat bg-right pr-10"
+                                    style="background-image: url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%231a1a1a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27M6 8l4 4 4-4%27/%3e%3c/svg%3e'); background-size: 1.2rem;">
+                                    <option value="" disabled selected>Select an option</option>
+                                    <option value="Social Media">Social Media</option>
+                                    <option value="Referral">Referral from Friend/Family</option>
+                                    <option value="Search Engine">Google/Search Engine</option>
+                                    <option value="School">School Recommendation</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-forest mb-2" for="contactTime">Preferred
+                                    Contact Time</label>
+                                <!-- FIX: Replaced broken inline SVG with bulletproof URL-encoded SVG -->
+                                <select id="contactTime"
+                                    class="form-input w-full rounded-xl px-5 py-4 text-charcoal appearance-none bg-no-repeat bg-right pr-10"
+                                    style="background-image: url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%231a1a1a%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27M6 8l4 4 4-4%27/%3e%3c/svg%3e'); background-size: 1.2rem;">
+                                    <option value="" disabled selected>Select time</option>
+                                    <option value="Morning">Morning (9am – 12pm)</option>
+                                    <option value="Afternoon">Afternoon (12pm – 4pm)</option>
+                                    <option value="Evening">Evening (4pm – 7pm)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Description -->
+                        <div>
+                            <label class="block text-sm font-semibold text-forest mb-2" for="needs">Brief description of
+                                needs</label>
+                            <textarea id="needs" rows="4"
+                                class="form-input w-full rounded-xl px-5 py-4 text-charcoal placeholder-charcoal/30 resize-none"
+                                placeholder="Tell us a little about your learner and how we can help..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4">
+                            <button type="submit" id="submitBtn"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-forest text-ivory font-bold text-base rounded-full hover:bg-leaf hover:text-forest transition-colors duration-300 shadow-lg">
+                                Send My Enquiry
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="successMessage"
+                    class="hidden mt-8 p-8 bg-teal border border-leaf rounded-2xl text-center success-msg">
+                    <i data-lucide="check-circle" class="w-12 h-12 text-forest mx-auto mb-4"></i>
+                    <h3 class="font-serif text-2xl text-forest mb-2">Enquiry Sent Successfully!</h3>
+                    <p class="text-charcoal/70">Thank you for reaching out. A member of our team will contact you within
+                        24 hours.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Column: Info & Imagery -->
+        <!-- FIX: Added min-w-0 to prevent grid blowout -->
+        <div class="relative bg-forest text-ivory hidden lg:flex flex-col justify-between overflow-hidden min-w-0">
+
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0">
+                <img src="https://picsum.photos/seed/learningtogether/1200/1600.jpg" alt="Background"
+                    class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/80 to-forest/40"></div>
+            </div>
+
+            <!-- Content Top -->
+            <div class="relative z-10 p-12 xl:p-16 mt-16">
+                <h2 class="font-serif text-4xl xl:text-5xl font-light tracking-tight leading-tight mb-6">
+                    "Every learner carries a universe of potential within them. Our work is simply to help it unfold."
+                </h2>
+                <div class="w-16 h-0.5 bg-leaf mb-8"></div>
+                <p class="text-ivory/70 text-lg font-light leading-relaxed max-w-md">
+                    Whether you are a parent, carer, school, or adult learner — we would love to hear from you. Reach
+                    out through any of the channels below.
+                </p>
+            </div>
+
+            <!-- Content Bottom: Contact Details -->
+            <div class="relative z-10 p-12 xl:p-16 mt-auto">
+                <ul class="space-y-6 mb-12">
+                    <li class="flex items-start gap-5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-ivory/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i data-lucide="phone" class="w-5 h-5 text-leaf"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-ivory/50 text-xs uppercase tracking-widest mb-1">Phone / WhatsApp</p>
+                            <a href="tel:09120749055"
+                                class="text-ivory text-lg hover:text-leaf transition-colors break-words">09120749055</a>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-ivory/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i data-lucide="mail" class="w-5 h-5 text-leaf"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-ivory/50 text-xs uppercase tracking-widest mb-1">Email</p>
+                            <a href="mailto:oliveplace15@gmail.com"
+                                class="text-ivory text-lg hover:text-leaf transition-colors break-all">oliveplace15@gmail.com</a>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-ivory/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-leaf"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-ivory/50 text-xs uppercase tracking-widest mb-1">Location</p>
+                            <p class="text-ivory text-lg break-words">Nigeria-based, Serving Clients Locally & Globally
+                                Online</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Social Links -->
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com/" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center border border-ivory/20 rounded-full text-ivory/80 hover:bg-[#E1306C] hover:border-[#E1306C] hover:text-white transition-all duration-300"
+                        aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://facebook.com/" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center border border-ivory/20 rounded-full text-ivory/80 hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white transition-all duration-300"
+                        aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="https://threads.net/" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center border border-ivory/20 rounded-full text-ivory/80 hover:bg-[#000000] hover:border-[#000000] hover:text-white transition-all duration-300"
+                        aria-label="Threads">
+                        <i class="fa-brands fa-threads text-lg"></i>
+                    </a>
+                    <a href="https://x.com/" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center border border-ivory/20 rounded-full text-ivory/80 hover:bg-[#000000] hover:border-[#000000] hover:text-white transition-all duration-300"
+                        aria-label="X">
+                        <i class="fa-brands fa-x-twitter text-lg"></i>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank"
+                        class="w-10 h-10 flex items-center justify-center border border-ivory/20 rounded-full text-ivory/80 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all duration-300"
+                        aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest text-ivory/80 font-sans">
+        <div class="border-t border-ivory/10">
+            <div
+                class="max-w-7xl mx-auto px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <h2 class="font-serif text-xl font-semibold text-ivory tracking-tight">O'LIVE! <span
+                            class="text-leaf">&</span> PINE FORTRESS</h2>
+                </div>
+                <p class="text-ivory/40 text-xs text-center md:text-left">
+                    &copy; 2025 O'LIVE! and PINE FORTRESS. All rights reserved. An Inclusive Education Hub.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-ivory/40 hover:text-ivory text-xs transition-colors duration-300">Privacy
+                        Policy</a>
+                    <a href="#" class="text-ivory/40 hover:text-ivory text-xs transition-colors duration-300">Terms of
+                        Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+        <!-- YOUR CUSTOM JS (FIXED) -->
+    <script src="contact_us.js" defer></script>
+
+</body>
+</html>
+</body>
+
+</html>
